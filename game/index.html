@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rantai Kata — Game Kata Indonesia</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- LAYAR JUDUL + CARA MAIN -->
+  <section id="screen-title" class="screen">
+    <h1 class="logo">⛓️ RANTAI KATA</h1>
+    <p class="tagline">Game kata Indonesia: sambung kata demi kata, rantainya makin panjang, skornya makin besar!</p>
+    <div class="howto">
+      <h2>Cara Main</h2>
+      <ol>
+        <li><b>Ketik sebuah kata</b> Indonesia (minimal 3 huruf) lalu tekan <b>Enter</b> atau tombol Kirim.</li>
+        <li><b>Twist rantainya:</b> setiap kata baru <b>harus diawali huruf terakhir</b> kata sebelumnya. Contoh: MA<b>TA</b> → <b>A</b>PI → <b>I</b>KAN → <b>N</b>ASI.</li>
+        <li>Rantai makin panjang → <b>pengali skor makin besar</b> (sampai x3). Kata yang mengandung <b>huruf bonus</b> dapat +50.</li>
+        <li>Ronde berlangsung <b>90 detik</b>. Kata harus ada di kamus game dan belum dipakai di ronde ini.</li>
+      </ol>
+      <p class="controls">Kontrol: keyboard untuk mengetik, Enter untuk mengirim, mouse untuk tombol. Tombol Petunjuk memberi 3 saran kata.</p>
+    </div>
+    <button id="start-btn" class="big-btn">▶ Mulai Main</button>
+    <p id="best-score" class="best"></p>
+  </section>
+
+  <!-- LAYAR MAIN -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-box">⏱️ Waktu<br><strong id="time">90 dtk</strong></div>
+      <div class="hud-box">⭐ Skor<br><strong id="score">0</strong></div>
+      <div class="hud-box">✖️ Pengali<br><strong id="mult">x1</strong></div>
+      <div class="hud-box">🎁 Huruf bonus<br><strong id="bonus-letter">A</strong></div>
+    </header>
+    <div class="need">
+      <span id="need-letter" class="need-tile">?</span>
+      <p id="need-text">Kata pertama bebas — ketik kata apa saja!</p>
+    </div>
+    <div id="chain" class="chain"></div>
+    <div class="input-row">
+      <input id="word-input" type="text" placeholder="Ketik kata di sini…" autocomplete="off" maxlength="20">
+      <button id="send-btn" class="btn">Kirim ⏎</button>
+      <button id="hint-btn" class="btn ghost">💡 Petunjuk</button>
+    </div>
+    <p id="feedback" class="feedback"></p>
+    <p id="hint" class="hint"></p>
+    <p class="used-label">Kata yang sudah dipakai:</p>
+    <p id="used" class="used">—</p>
+  </section>
+
+  <!-- LAYAR AKHIR RONDE -->
+  <section id="screen-end" class="screen hidden">
+    <h1 class="logo">⏰ Waktu Habis!</h1>
+    <div class="final">
+      <p>Skor akhir</p>
+      <p id="final-score" class="final-score">0</p>
+      <p>Rantai terpanjang: <strong id="final-chain">0 kata</strong></p>
+      <p>Kata terbaik: <strong id="final-best">—</strong></p>
+    </div>
+    <p class="used-label">Rantaimu:</p>
+    <p id="final-words" class="used"></p>
+    <button id="again-btn" class="big-btn">↻ Main Lagi</button>
+    <button id="title-btn" class="btn ghost">← Kembali ke Judul</button>
+  </section>
+
+</main>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
